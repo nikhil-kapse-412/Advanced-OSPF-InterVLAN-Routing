@@ -1,0 +1,82 @@
+! MLS-1 Multilayer Switch Configuration
+! Advanced OSPF with Inter-VLAN Routing Project
+!
+hostname MLS-1
+!
+! VLAN Configuration
+vlan 1
+ name default
+vlan 50
+ name Accounts
+vlan 100
+ name HR
+vlan 150
+ name Marketing
+vlan 160
+ name Engineering
+vlan 170
+ name Sales
+vlan 180
+ name IT
+!
+! Interface Configuration
+! Trunk port to MLS-2
+interface GigabitEthernet0/1
+ switchport mode trunk
+ switchport trunk allowed vlan 1-4094
+ no shutdown
+!
+! Access ports for end devices
+interface GigabitEthernet0/3
+ switchport mode access
+ switchport access vlan 170
+ no shutdown
+!
+interface GigabitEthernet1/0
+ switchport mode access
+ switchport access vlan 180
+ no shutdown
+!
+interface GigabitEthernet1/1
+ switchport mode access
+ switchport access vlan 160
+ no shutdown
+!
+interface GigabitEthernet1/2
+ switchport mode access
+ switchport access vlan 170
+ no shutdown
+!
+! SVI Configuration for Inter-VLAN Routing
+interface Vlan50
+ ip address 50.1.1.254 255.255.255.0
+ no shutdown
+!
+interface Vlan100
+ ip address 100.1.1.254 255.255.255.0
+ no shutdown
+!
+interface Vlan150
+ ip address 150.1.1.254 255.255.255.0
+ no shutdown
+!
+interface Vlan160
+ ip address 160.1.1.254 255.255.255.0
+ no shutdown
+!
+interface Vlan170
+ ip address 170.1.1.254 255.255.255.0
+ no shutdown
+!
+interface Vlan180
+ ip address 180.1.1.254 255.255.255.0
+ no shutdown
+!
+! Enable IP routing
+ip routing
+!
+line con 0
+ logging synchronous
+ exec-timeout 0 0
+!
+end

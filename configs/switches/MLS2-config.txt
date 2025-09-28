@@ -1,0 +1,57 @@
+! MLS-2 Multilayer Switch Configuration
+! Advanced OSPF with Inter-VLAN Routing Project
+!
+hostname MLS-2
+!
+! VLAN Configuration
+vlan 1
+ name default
+vlan 50
+ name Accounts
+vlan 100
+ name HR
+vlan 150
+ name Marketing
+vlan 160
+ name Engineering
+vlan 170
+ name Sales
+vlan 180
+ name IT
+!
+! Interface Configuration
+! Trunk ports
+interface GigabitEthernet0/0
+ switchport mode trunk
+ switchport trunk allowed vlan 1-4094
+ no shutdown
+!
+interface GigabitEthernet0/1
+ switchport mode trunk
+ switchport trunk allowed vlan 1-4094
+ no shutdown
+!
+interface GigabitEthernet0/2
+ switchport mode trunk
+ switchport trunk allowed vlan 1-4094
+ no shutdown
+!
+! Access ports for end devices
+interface GigabitEthernet1/1
+ switchport mode access
+ switchport access vlan 50
+ no shutdown
+!
+interface GigabitEthernet1/2
+ switchport mode access
+ switchport access vlan 100
+ no shutdown
+!
+! Enable IP routing
+ip routing
+!
+line con 0
+ logging synchronous
+ exec-timeout 0 0
+!
+end

@@ -1,0 +1,25 @@
+! R4 Router Configuration
+! Advanced OSPF with Inter-VLAN Routing Project
+!
+hostname R4
+!
+! Interface Configuration
+interface FastEthernet0/0
+ ip address 24.1.0.1 255.255.255.0
+ no shutdown
+!
+interface Ethernet1/1
+ ip address 150.1.1.254 255.255.255.0
+ no shutdown
+!
+! OSPF Configuration
+router ospf 1
+ router-id 4.4.4.4
+ network 24.1.0.0 0.0.0.255 area 0
+ network 150.1.1.0 0.0.0.255 area 0
+!
+line con 0
+ logging synchronous
+ exec-timeout 0 0
+!
+end

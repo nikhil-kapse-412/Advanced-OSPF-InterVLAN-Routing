@@ -1,0 +1,25 @@
+! R3 Router Configuration
+! Advanced OSPF with Inter-VLAN Routing Project
+!
+hostname R3
+!
+! Interface Configuration
+interface FastEthernet0/0
+ ip address 13.1.0.2 255.255.255.0
+ no shutdown
+!
+interface Ethernet1/0
+ ip address 23.1.0.1 255.255.255.0
+ no shutdown
+!
+! OSPF Configuration
+router ospf 1
+ router-id 3.3.3.3
+ network 13.1.0.0 0.0.0.255 area 0
+ network 23.1.0.0 0.0.0.255 area 0
+!
+line con 0
+ logging synchronous
+ exec-timeout 0 0
+!
+end

@@ -1,0 +1,30 @@
+! R2 Router Configuration
+! Advanced OSPF with Inter-VLAN Routing Project
+!
+hostname R2
+!
+! Interface Configuration
+interface FastEthernet0/0
+ ip address 12.1.0.2 255.255.255.0
+ no shutdown
+!
+interface Ethernet1/0
+ ip address 23.1.0.2 255.255.255.0
+ no shutdown
+!
+interface Ethernet1/1
+ ip address 24.1.0.2 255.255.255.0
+ no shutdown
+!
+! OSPF Configuration
+router ospf 1
+ router-id 2.2.2.2
+ network 12.1.0.0 0.0.0.255 area 0
+ network 23.1.0.0 0.0.0.255 area 0
+ network 24.1.0.0 0.0.0.255 area 0
+!
+line con 0
+ logging synchronous
+ exec-timeout 0 0
+!
+end

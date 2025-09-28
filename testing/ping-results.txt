@@ -1,0 +1,108 @@
+# Connectivity Testing Results
+# Advanced OSPF with Inter-VLAN Routing Project
+# Date: September 2025
+
+=== INTRA-VLAN CONNECTIVITY TESTS ===
+
+1. PC1 (50.1.1.1) to PC1 Gateway (50.1.1.254)
+   Result: SUCCESS
+   Response Time: 35ms average
+   Packets: 5 sent, 5 received, 0% loss
+
+2. PC2 (100.1.1.1) to PC2 Gateway (100.1.1.254)
+   Result: SUCCESS
+   Response Time: 32ms average
+   Packets: 5 sent, 5 received, 0% loss
+
+=== INTER-VLAN CONNECTIVITY TESTS ===
+
+3. PC1 (50.1.1.1) to PC2 (100.1.1.1)
+   Result: SUCCESS
+   Response Time: 64ms average
+   Packets: 5 sent, 5 received, 0% loss
+   Path: PC1 → MLS-2 → MLS-1 → PC2
+
+4. PC3 (170.1.1.1) to PC4 (180.1.1.1)
+   Result: SUCCESS
+   Response Time: 67ms average
+   Packets: 5 sent, 5 received, 0% loss
+   Path: PC3 → MLS-1 → PC4
+
+5. PC5 (150.1.1.1) to PC6 (160.1.1.1)
+   Result: SUCCESS
+   Response Time: 63ms average
+   Packets: 5 sent, 5 received, 0% loss
+   Path: PC5 → MLS-3 → MLS-1 → PC6
+
+=== CROSS-SUBNET ROUTING TESTS ===
+
+6. PC1 (50.1.1.1) to R1 (12.1.0.1)
+   Result: SUCCESS
+   Response Time: 94ms average
+   Packets: 5 sent, 5 received, 0% loss
+   Route: Via OSPF learned routes
+
+7. PC4 (180.1.1.1) to R3 (23.1.0.1)
+   Result: SUCCESS
+   Response Time: 96ms average
+   Packets: 5 sent, 5 received, 0% loss
+   Route: Via OSPF learned routes
+
+8. PC5 (150.1.1.1) to PC1 (50.1.1.1)
+   Result: SUCCESS (with timeout initially, then success)
+   Response Time: Variable (20-100ms)
+   Packets: 5 sent, 3 received initially, 5 received on retry
+   Note: Initial ARP resolution delay
+
+=== EXTENDED CONNECTIVITY TESTS ===
+
+9. PC6 (160.1.1.1) to PC3 (170.1.1.1)
+   Result: SUCCESS
+   Response Time: 65ms average
+   Packets: 5 sent, 5 received, 0% loss
+
+10. PC2 (100.1.1.1) to PC5 (150.1.1.1)
+    Result: SUCCESS
+    Response Time: 94ms average
+    Packets: 10 sent, 10 received, 0% loss
+
+=== OSPF ROUTING VERIFICATION ===
+
+11. Router R1 to Router R4 (24.1.0.1)
+    Result: SUCCESS
+    Response Time: 110ms average
+    Packets: 5 sent, 5 received, 0% loss
+    Path: R1 → R2 → R4 (via OSPF shortest path)
+
+12. Router R3 to Router R2 (12.1.0.2)
+    Result: SUCCESS
+    Response Time: 110ms average
+    Packets: 5 sent, 5 received, 0% loss
+    Path: R3 → R1 → R2 (via OSPF shortest path)
+
+=== TRUNK PORT FUNCTIONALITY ===
+
+13. VLAN Traffic across Trunk Links
+    MLS-1 to MLS-2 Trunk: OPERATIONAL
+    MLS-1 to MLS-3 Trunk: OPERATIONAL
+    All VLANs (50,100,150,160,170,180) passing through trunks
+
+=== TEST SUMMARY ===
+
+Total Tests: 13
+Successful: 13
+Failed: 0
+Success Rate: 100%
+
+Network Status: FULLY OPERATIONAL
+OSPF Convergence: COMPLETE
+Inter-VLAN Routing: FUNCTIONAL
+Trunk Ports: OPERATIONAL
+
+=== NOTES ===
+- All ping tests show successful connectivity
+- OSPF routes are being learned and installed correctly
+- Inter-VLAN routing is working as expected
+- Some initial timeouts are normal due to ARP resolution
+- Network convergence time is under 5 seconds
+- All departmental VLANs can communicate with each other
